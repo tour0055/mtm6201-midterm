@@ -1,0 +1,296 @@
+/* reset browser default styles so the layout is easier to control */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  font-family: 'Karla', sans-serif;
+  background: #f3f0e9;
+  color: #000000;
+  line-height: 1.6;
+}
+
+/* Using Lato font for headings and navigation to match the design requirements */
+h1, h2, h3, nav {
+  font-family: 'Lato', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Wrapper keeps the content centered and limits the width so it doesn't stretch too much on big screens */
+.wrapper {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+/* Font sizes used for mobile screens */
+h1 { font-size: 2.027rem; }
+h2 { font-size: 1.802rem; }
+h3 { font-size: 1.424rem; }
+p { font-size: 1rem; }
+
+/* Skip link helps keyboard users jump straight to the main content */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #000;
+  color: #fff;
+  padding: .5rem 1rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Styles for the header and navigation bar */
+.site-header {
+  background: #000;
+  color: #fff;
+  padding: 1rem 0;
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-list a {
+  font-weight: 700;
+}
+
+/* Hero section at the top with background image and main text */
+.hero-banner {
+  background: url("../images/hero-background.jpg") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.6);
+  padding: 5rem 0;
+}
+
+.hero-content p {
+  max-width: 500px;
+  margin: 1rem auto;
+}
+
+/* Simple animation to make the hero text appear smoothly */
+.hero-content {
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button styles with hover effects for better user interaction */
+.btn {
+  display: inline-block;
+  padding: .8rem 1.4rem;
+  margin-top: 1rem;
+  border: none;
+  font-weight: 700;
+  transition: background .3s ease, transform .2s ease;
+}
+
+.btn-light {
+  background: #d69e3d;
+  color: #fff;
+}
+
+.btn-light:hover,
+.btn-light:focus {
+  background: #966f2c;
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: #000;
+  color: #fff;
+}
+
+.btn-dark:hover,
+.btn-dark:focus {
+  background: #333;
+}
+
+/* Grid layout used for the image gallery section */
+.section-light {
+  padding: 3rem 0;
+}
+
+.section-label {
+  color: #d69e3d;
+  text-transform: uppercase;
+  font-size: .9rem;
+  margin-bottom: .5rem;
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.gallery-item-large {
+  grid-column: span 2;
+}
+
+/* Layout for the features section showing why people should visit */
+.features-grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.feature-card img {
+  width: 60px;
+  margin-inline: auto;
+  margin-bottom: 1rem;
+}
+
+/* Cta sections that highlight menu and locations */
+.cta-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.cta-card {
+  position: relative;
+  background-size: cover;
+  color: #fff;
+}
+
+.cta-menu {
+  background: url("../images/coffee-shop.jpeg") center/cover;
+}
+
+.cta-locations {
+  background: url("../images/coffee-shop.jpeg") center/cover;
+}
+
+.cta-overlay {
+  background: rgba(0,0,0,0.6);
+  padding: 3rem 1rem;
+}
+
+/* About section layout with image and text side by side */
+.about-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Testimonials section displaying customer reviews */
+.section-dark {
+  background: #000;
+  color: #fff;
+  padding: 3rem 0;
+}
+
+.testimonials-grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.testimonial-content {
+  padding: 1rem 0;
+}
+
+.testimonial-name {
+  color: #d69e3d;
+  font-weight: 700;
+}
+
+/* Footer styling with basic information at the bottom of the page */
+.site-footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Layout adjustments for tablet screens (768px and up) */
+@media (min-width: 768px) {
+
+  h1 { font-size: 2.986rem; }
+  h2 { font-size: 2.488rem; }
+  h3 { font-size: 1.728rem; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .cta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+}
+
+/* Layout adjustments for larger desktop screens (1100px and up) */
+@media (min-width: 1100px) {
+
+  h1 { font-size: 3.815rem; }
+  h2 { font-size: 3.052rem; }
+  h3 { font-size: 1.953rem; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .gallery-item-large {
+    grid-column: span 2;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+}
